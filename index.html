@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEX — حلول التهوية والمياه والتشطيبات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080a0c;
+    --white: #f5f0eb;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dim: #1a1d21;
+    --mid: #2e3238;
+    --subtle: #454b54;
+    --text-muted: #8a929e;
+    --accent: #4a9eff;
+    --red: #e05555;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Almarai', sans-serif;
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* ==================== NOISE OVERLAY ==================== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ==================== SCROLLBAR ==================== */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ==================== NAVBAR ==================== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(8,10,12,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(8,10,12,0.97);
+    border-bottom-color: rgba(201,168,76,0.2);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-hex {
+    width: 44px;
+    height: 44px;
+    position: relative;
+  }
+
+  .logo-hex svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 3px;
+  }
+
+  .logo-text span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    right: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 9px 22px;
+    border-radius: 2px;
+    transition: all 0.3s ease !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+  }
+
+  .nav-cta::after { display: none !important; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .nav-hamburger span {
+    width: 26px;
+    height: 2px;
+    background: var(--white);
+    transition: all 0.3s;
+    display: block;
+  }
+
+  /* ==================== HERO ==================== */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 80% 20%, rgba(74,158,255,0.04) 0%, transparent 50%),
+      var(--black);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridShift 20s linear infinite;
+  }
+
+  @keyframes gridShift {
+    0% { background-position: 0 0; }
+    100% { background-position: 80px 80px; }
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-left {}
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    animation: fadeInDown 0.8s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 5.5vw, 76px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.9s 0.1s ease both;
+  }
+
+  .hero-title .gold { color: var(--gold); }
+  .hero-title .line2 { display: block; }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 460px;
+    margin-bottom: 44px;
+    animation: fadeInUp 0.9s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.9s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Almarai', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.35);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(245,240,235,0.2);
+    padding: 14px 32px;
+    font-family: 'Almarai', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--white);
+    background: rgba(245,240,235,0.06);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(245,240,235,0.08);
+    animation: fadeInUp 0.9s 0.4s ease both;
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* ==================== PRODUCT CAROUSEL ==================== */
+  .hero-right {
+    position: relative;
+    height: 580px;
+    animation: fadeIn 1s 0.2s ease both;
+  }
+
+  .carousel-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .carousel-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(40px) scale(0.96);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    pointer-events: none;
+  }
+
+  .carousel-slide.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .carousel-slide.exit {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.96);
+  }
+
+  .product-card-hero {
+    background: var(--dim);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  }
+
+  .product-card-hero:hover {
+    transform: scale(1.03) translateY(-6px);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.3);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .product-card-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .card-tag-hero {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .card-icon-hero {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .card-icon-hero svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+  }
+
+  .card-title-hero {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .card-desc-hero {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .card-link-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap 0.3s;
+  }
+
+  .card-link-hero:hover { gap: 14px; }
+
+  .carousel-indicators {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+  }
+
+  .carousel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--subtle);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .carousel-dot.active {
+    background: var(--gold);
+    width: 24px;
+    border-radius: 3px;
+  }
+
+  /* ==================== FLOATING SHAPES ==================== */
+  .float-shape {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.06;
+  }
+
+  .shape-hex {
+    top: 10%;
+    left: -5%;
+    width: 300px;
+    animation: floatSlow 12s ease-in-out infinite;
+  }
+
+  .shape-hex2 {
+    bottom: 5%;
+    right: -3%;
+    width: 220px;
+    animation: floatSlow 16s ease-in-out infinite reverse;
+  }
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(10deg); }
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ==================== SECTION COMMON ==================== */
+  section {
+    padding: 100px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 64px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--white);
+  }
+
+  .section-title .gold { color: var(--gold); }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 560px;
+    margin-top: 16px;
+  }
+
+  /* ==================== MARQUEE DIVIDER ==================== */
+  .marquee-section {
+    overflow: hidden;
+    border-top: 1px solid rgba(245,240,235,0.06);
+    border-bottom: 1px solid rgba(245,240,235,0.06);
+    padding: 20px 0;
+    max-width: 100%;
+    background: var(--dim);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marqueeRTL 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--subtle);
+    text-transform: uppercase;
+  }
+
+  .marquee-item .dot {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  @keyframes marqueeRTL {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ==================== PRODUCTS GRID ==================== */
+  #products {
+    padding: 100px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--dim);
+    border: 1px solid rgba(245,240,235,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    group: true;
+  }
+
+  .product-card:hover {
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-8px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+
+  .product-card-img {
+    width: 100%;
+    height: 220px;
+    background: var(--mid);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-card-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(8,10,12,0.7) 100%);
+    z-index: 1;
+  }
+
+  .product-img-icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--mid) 0%, #1e2227 100%);
+  }
+
+  .product-img-icon svg {
+    width: 80px;
+    height: 80px;
+    opacity: 0.4;
+    transition: all 0.4s ease;
+  }
+
+  .product-card:hover .product-img-icon svg {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    background: rgba(201,168,76,0.9);
+    color: var(--black);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  .product-card-body {
+    padding: 24px;
+  }
+
+  .product-category {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .product-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid rgba(245,240,235,0.06);
+  }
+
+  .product-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap 0.3s;
+  }
+
+  .product-link:hover { gap: 10px; }
+
+  .product-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .product-card:hover .product-arrow {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .product-card:hover .product-arrow svg { color: var(--black); }
+
+  /* ==================== ABOUT SECTION ==================== */
+  #about {
+    padding: 100px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-main-box {
+    background: linear-gradient(135deg, var(--dim) 0%, var(--mid) 100%);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px;
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-main-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 30% 70%, rgba(201,168,76,0.12) 0%, transparent 60%);
+  }
+
+  .about-hex-bg {
+    position: absolute;
+    width: 60%;
+    opacity: 0.05;
+    animation: rotateSlow 30s linear infinite;
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .about-center-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .about-big-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 96px;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+    opacity: 0.9;
+  }
+
+  .about-big-label {
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  .about-float-card {
+    position: absolute;
+    background: var(--black);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    min-width: 150px;
+  }
+
+  .about-float-card.card1 {
+    top: -20px;
+    left: -30px;
+    animation: floatCard 4s ease-in-out infinite;
+  }
+
+  .about-float-card.card2 {
+    bottom: -20px;
+    right: -30px;
+    animation: floatCard 4s ease-in-out infinite 2s;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .float-card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+  }
+
+  .float-card-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .about-content {}
+
+  .about-features {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .about-feature {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .feature-icon-box {
+    width: 44px;
+    height: 44px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .about-feature:hover .feature-icon-box {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .feature-icon-box svg { color: var(--gold); transition: color 0.3s; }
+  .about-feature:hover .feature-icon-box svg { color: var(--black); }
+
+  .feature-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .feature-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ==================== CONTACT ==================== */
+  #contact {
+    padding: 100px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info {}
+
+  .contact-detail {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--dim);
+    border: 1px solid rgba(245,240,235,0.06);
+    border-radius: 8px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .contact-detail:hover {
+    border-color: rgba(201,168,76,0.2);
+    transform: translateX(-4px);
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .contact-detail-val {
+    font-size: 14px;
+    color: var(--white);
+  }
+
+  .contact-form-wrapper {
+    background: var(--dim);
+    border: 1px solid rgba(245,240,235,0.08);
+    border-radius: 16px;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-form-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(245,240,235,0.04);
+    border: 1px solid rgba(245,240,235,0.1);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'Almarai', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+    transform: translateY(-1px);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--subtle); }
+
+  .form-group textarea { min-height: 120px; resize: vertical; }
+
+  .form-underline {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .form-group:focus-within .form-underline { width: 100%; }
+
+  /* ==================== LOGIN MODAL ==================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,10,12,0.85);
+    backdrop-filter: blur(12px);
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-box {
+    background: var(--dim);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    padding: 48px;
+    position: relative;
+    transform: translateY(40px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    opacity: 0;
+  }
+
+  .modal-overlay.open .modal-box {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(245,240,235,0.1);
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 18px;
+  }
+
+  .modal-close:hover {
+    background: rgba(245,240,235,0.1);
+    color: var(--white);
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .modal-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+
+  .modal-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 32px;
+    background: rgba(245,240,235,0.04);
+    border-radius: 6px;
+    padding: 4px;
+  }
+
+  .modal-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .modal-tab.active {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* ==================== FOOTER ==================== */
+  footer {
+    background: var(--dim);
+    border-top: 1px solid rgba(245,240,235,0.06);
+    padding: 80px 60px 40px;
+    max-width: 100%;
+  }
+
+  .footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand .logo-text {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .footer-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 280px;
+    margin-bottom: 28px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(245,240,235,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 14px;
+  }
+
+  .social-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  .footer-col-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s, transform 0.3s;
+    display: inline-block;
+  }
+
+  .footer-links a:hover {
+    color: var(--gold);
+    transform: translateX(-4px);
+  }
+
+  .footer-bottom {
+    padding-top: 40px;
+    border-top: 1px solid rgba(245,240,235,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--subtle);
+  }
+
+  /* ==================== SCROLL ANIMATIONS ==================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ==================== PARTICLES ==================== */
+  #particles-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.3;
+  }
+
+  /* ==================== MOBILE ==================== */
+  @media (max-width: 1024px) {
+    nav { padding: 16px 30px; }
+    .nav-links { gap: 20px; }
+    .hero-container { gap: 50px; padding: 100px 30px 60px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .hero-container {
+      grid-template-columns: 1fr;
+      padding: 100px 24px 60px;
+      gap: 60px;
+      text-align: center;
+    }
+
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-right { height: 420px; }
+
+    section, #products, #about, #contact { padding: 60px 24px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+
+    .modal-box { margin: 20px; padding: 32px; }
+  }
+
+  /* ==================== ACTIVE NAV ==================== */
+  .nav-mobile-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    top: 70px;
+    background: var(--black);
+    padding: 40px 30px;
+    gap: 24px;
+    z-index: 999;
+  }
+
+  .nav-mobile-open .nav-links a { font-size: 20px; color: var(--white); }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-hex">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 4L42 14V34L24 44L6 34V14L24 4Z" stroke="#c9a84c" stroke-width="1.5" fill="rgba(201,168,76,0.08)"/>
+        <path d="M24 12L36 19V33L24 40L12 33V19L24 12Z" stroke="#c9a84c" stroke-width="0.8" opacity="0.4" fill="none"/>
+        <circle cx="24" cy="24" r="4" fill="#c9a84c" opacity="0.6"/>
+      </svg>
+    </div>
+    <span class="logo-text">HE<span>X</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#hero">الرئيسية</a></li>
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#about">عن HEX</a></li>
+    <li><a href="#contact">اتصل بنا</a></li>
+    <li><a href="#" class="nav-cta" onclick="openLogin()">تسجيل الدخول</a></li>
+  </ul>
+
+  <div class="nav-hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <!-- Floating hex shapes -->
+  <svg class="float-shape shape-hex" viewBox="0 0 200 200" fill="none">
+    <path d="M100 10L180 55V145L100 190L20 145V55L100 10Z" stroke="#c9a84c" stroke-width="1"/>
+    <path d="M100 40L160 73V139L100 172L40 139V73L100 40Z" stroke="#c9a84c" stroke-width="0.5"/>
+  </svg>
+  <svg class="float-shape shape-hex2" viewBox="0 0 200 200" fill="none">
+    <path d="M100 10L180 55V145L100 190L20 145V55L100 10Z" stroke="#c9a84c" stroke-width="1"/>
+  </svg>
+
+  <div class="hero-container">
+    <div class="hero-left">
+      <div class="hero-tag">علامة سعودية رائدة</div>
+
+      <h1 class="hero-title">
+        حلول متقدمة
+        <span class="gold line2">لمستقبل</span>
+        أفضل
+      </h1>
+
+      <p class="hero-sub">
+        نؤمن بأن جودة الاختيار تعتمد على عمق التجربة. أنظمة تهوية، معالجة مياه، ومواد تشطيبات عالية الجودة لأكثر من خمسين عاماً.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">استكشف المنتجات</a>
+        <a href="#about" class="btn-outline">تعرف علينا</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">عاماً من الخبرة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">أنظمة متكاملة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">KSA</div>
+          <div class="stat-label">صنع بإتقان</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="carousel-wrapper">
+
+        <!-- Slide 1: Ventilation -->
+        <div class="carousel-slide active" id="slide-0">
+          <div class="product-card-hero">
+            <div class="card-tag-hero">أنظمة التهوية</div>
+            <div class="card-icon-hero">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="28" stroke="#c9a84c" stroke-width="1.5" opacity="0.3"/>
+                <circle cx="40" cy="40" r="16" stroke="#c9a84c" stroke-width="1.5" opacity="0.6"/>
+                <circle cx="40" cy="40" r="5" fill="#c9a84c"/>
+                <path d="M40 12 Q52 28 40 36" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.15)" stroke-linejoin="round"/>
+                <path d="M40 12 Q28 28 40 36" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.15)" stroke-linejoin="round"/>
+                <path d="M40 68 Q52 52 40 44" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.15)" stroke-linejoin="round"/>
+                <path d="M40 68 Q28 52 40 44" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.15)" stroke-linejoin="round"/>
+                <path d="M12 40 Q28 52 36 40" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.15)" stroke-linejoin="round"/>
+                <path d="M12 40 Q28 28 36 40" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.15)" stroke-linejoin="round"/>
+                <path d="M68 40 Q52 52 44 40" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.15)" stroke-linejoin="round"/>
+                <path d="M68 40 Q52 28 44 40" stroke="#c9a84c" stroke-width="2" fill="rgba(201,168,76,0.15)" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="card-title-hero">HEXFAN — مراوح التهوية</h3>
+            <p class="card-desc-hero">أنظمة تهوية داخلية متطورة لتجديد الهواء وحماية صحة الإنسان داخل المباني بكفاءة عالية.</p>
+            <a href="#products" class="card-link-hero">استكشف المزيد <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Slide 2: Water -->
+        <div class="carousel-slide" id="slide-1">
+          <div class="product-card-hero">
+            <div class="card-tag-hero">أنظمة المياه</div>
+            <div class="card-icon-hero">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 10 C40 10 18 32 18 48 C18 60 28 70 40 70 C52 70 62 60 62 48 C62 32 40 10 40 10Z" stroke="#4a9eff" stroke-width="1.5" fill="rgba(74,158,255,0.08)"/>
+                <path d="M30 50 C30 44 34 40 40 40" stroke="#4a9eff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="40" cy="52" r="3" fill="#4a9eff" opacity="0.6"/>
+                <path d="M22 36 L58 36" stroke="#4a9eff" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.3"/>
+                <path d="M19 44 L61 44" stroke="#4a9eff" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.3"/>
+              </svg>
+            </div>
+            <h3 class="card-title-hero">أنظمة معالجة المياه</h3>
+            <p class="card-desc-hero">فلاتر تنقية، صفايات تصريف، خزانات HEX — منظومة متكاملة لمعالجة ونقل وتسخين وتصريف المياه.</p>
+            <a href="#products" class="card-link-hero">استكشف المزيد <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Slide 3: Finishing -->
+        <div class="carousel-slide" id="slide-2">
+          <div class="product-card-hero">
+            <div class="card-tag-hero">مواد التشطيبات</div>
+            <div class="card-icon-hero">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="60" height="60" rx="4" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity="0.3"/>
+                <rect x="20" y="20" width="18" height="18" rx="2" fill="rgba(201,168,76,0.15)" stroke="#c9a84c" stroke-width="1"/>
+                <rect x="42" y="20" width="18" height="18" rx="2" fill="rgba(201,168,76,0.08)" stroke="#c9a84c" stroke-width="1"/>
+                <rect x="20" y="42" width="18" height="18" rx="2" fill="rgba(201,168,76,0.08)" stroke="#c9a84c" stroke-width="1"/>
+                <rect x="42" y="42" width="18" height="18" rx="2" fill="rgba(201,168,76,0.15)" stroke="#c9a84c" stroke-width="1"/>
+                <line x1="40" y1="10" x2="40" y2="70" stroke="#c9a84c" stroke-width="0.5" opacity="0.4"/>
+                <line x1="10" y1="40" x2="70" y2="40" stroke="#c9a84c" stroke-width="0.5" opacity="0.4"/>
+              </svg>
+            </div>
+            <h3 class="card-title-hero">HEXFLEX & HEX BOND</h3>
+            <p class="card-desc-hero">مواد تشطيبات متخصصة عالية الأداء للمشاريع الإنشائية والتجارية بمعايير جودة سعودية رائدة.</p>
+            <a href="#products" class="card-link-hero">استكشف المزيد <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Slide 4: CFM Calculator -->
+        <div class="carousel-slide" id="slide-3">
+          <div class="product-card-hero">
+            <div class="card-tag-hero">أدوات احترافية</div>
+            <div class="card-icon-hero">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="10" width="52" height="60" rx="4" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity="0.3"/>
+                <rect x="22" y="22" width="36" height="10" rx="2" fill="rgba(201,168,76,0.15)" stroke="#c9a84c" stroke-width="1"/>
+                <circle cx="26" cy="42" r="4" stroke="#c9a84c" stroke-width="1" fill="rgba(201,168,76,0.1)"/>
+                <circle cx="40" cy="42" r="4" stroke="#c9a84c" stroke-width="1" fill="rgba(201,168,76,0.1)"/>
+                <circle cx="54" cy="42" r="4" stroke="#c9a84c" stroke-width="1" fill="rgba(201,168,76,0.2)"/>
+                <circle cx="26" cy="56" r="4" stroke="#c9a84c" stroke-width="1" fill="rgba(201,168,76,0.1)"/>
+                <circle cx="40" cy="56" r="4" stroke="#c9a84c" stroke-width="1" fill="rgba(201,168,76,0.1)"/>
+                <circle cx="54" cy="56" r="4" fill="#c9a84c" opacity="0.5"/>
+                <text x="29" y="29" font-size="6" fill="#c9a84c" text-anchor="middle" opacity="0.8">CFM</text>
+              </svg>
+            </div>
+            <h3 class="card-title-hero">حاسبة CFM الاحترافية</h3>
+            <p class="card-desc-hero">احسب متطلبات التهوية الدقيقة لمشروعك بأداة HEX الاحترافية المتاحة حصرياً لشركائنا.</p>
+            <a href="#contact" class="card-link-hero">كن موزعاً <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Dots -->
+        <div class="carousel-indicators">
+          <div class="carousel-dot active" onclick="goSlide(0)"></div>
+          <div class="carousel-dot" onclick="goSlide(1)"></div>
+          <div class="carousel-dot" onclick="goSlide(2)"></div>
+          <div class="carousel-dot" onclick="goSlide(3)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><span class="dot"></span>أنظمة التهوية</div>
+    <div class="marquee-item"><span class="dot"></span>معالجة المياه</div>
+    <div class="marquee-item"><span class="dot"></span>مواد التشطيبات</div>
+    <div class="marquee-item"><span class="dot"></span>HEXFAN</div>
+    <div class="marquee-item"><span class="dot"></span>HEXFLEX</div>
+    <div class="marquee-item"><span class="dot"></span>HEX BOND</div>
+    <div class="marquee-item"><span class="dot"></span>جودة سعودية</div>
+    <div class="marquee-item"><span class="dot"></span>أكثر من 50 عاماً</div>
+    <!-- Duplicate -->
+    <div class="marquee-item"><span class="dot"></span>أنظمة التهوية</div>
+    <div class="marquee-item"><span class="dot"></span>معالجة المياه</div>
+    <div class="marquee-item"><span class="dot"></span>مواد التشطيبات</div>
+    <div class="marquee-item"><span class="dot"></span>HEXFAN</div>
+    <div class="marquee-item"><span class="dot"></span>HEXFLEX</div>
+    <div class="marquee-item"><span class="dot"></span>HEX BOND</div>
+    <div class="marquee-item"><span class="dot"></span>جودة سعودية</div>
+    <div class="marquee-item"><span class="dot"></span>أكثر من 50 عاماً</div>
+  </div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<div id="products">
+  <div class="section-header reveal">
+    <div class="section-tag">منتجاتنا</div>
+    <h2 class="section-title">منظومة متكاملة من<br><span class="gold">الحلول الاحترافية</span></h2>
+    <p class="section-sub">ثلاثة أنظمة متكاملة صُممت لتلبية احتياجات المباني السعودية الحديثة بأعلى معايير الجودة والكفاءة.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Card 1 -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-card-img">
+        <div class="product-badge">الأكثر طلباً</div>
+        <div class="product-img-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="35" stroke="#c9a84c" stroke-width="1.5" opacity="0.4"/>
+            <circle cx="50" cy="50" r="20" stroke="#c9a84c" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="50" cy="50" r="6" fill="#c9a84c"/>
+            <path d="M50 15 Q65 35 50 45" stroke="#c9a84c" stroke-width="2.5" fill="rgba(201,168,76,0.12)" stroke-linejoin="round"/>
+            <path d="M50 15 Q35 35 50 45" stroke="#c9a84c" stroke-width="2.5" fill="rgba(201,168,76,0.12)" stroke-linejoin="round"/>
+            <path d="M50 85 Q65 65 50 55" stroke="#c9a84c" stroke-width="2.5" fill="rgba(201,168,76,0.12)" stroke-linejoin="round"/>
+            <path d="M50 85 Q35 65 50 55" stroke="#c9a84c" stroke-width="2.5" fill="rgba(201,168,76,0.12)" stroke-linejoin="round"/>
+            <path d="M15 50 Q35 65 45 50" stroke="#c9a84c" stroke-width="2.5" fill="rgba(201,168,76,0.12)" stroke-linejoin="round"/>
+            <path d="M15 50 Q35 35 45 50" stroke="#c9a84c" stroke-width="2.5" fill="rgba(201,168,76,0.12)" stroke-linejoin="round"/>
+            <path d="M85 50 Q65 65 55 50" stroke="#c9a84c" stroke-width="2.5" fill="rgba(201,168,76,0.12)" stroke-linejoin="round"/>
+            <path d="M85 50 Q65 35 55 50" stroke="#c9a84c" stroke-width="2.5" fill="rgba(201,168,76,0.12)" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-category">أنظمة التهوية</div>
+        <div class="product-name">مراوح تهوية HEXFAN</div>
+        <div class="product-desc">مراوح تهوية سقفية وميكانيكية عالية الكفاءة مع أنابيب مرنة للتوزيع المثالي.</div>
+        <div class="product-footer">
+          <a href="#" class="product-link">
+            تفاصيل المنتج
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <div class="product-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-card-img">
+        <div class="product-img-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 12 C50 12 22 40 22 60 C22 75 34 88 50 88 C66 88 78 75 78 60 C78 40 50 12 50 12Z" stroke="#4a9eff" stroke-width="1.5" fill="rgba(74,158,255,0.07)"/>
+            <path d="M36 62 C36 55 42 50 50 50" stroke="#4a9eff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+            <circle cx="50" cy="66" r="5" fill="#4a9eff" opacity="0.5"/>
+            <line x1="28" y1="46" x2="72" y2="46" stroke="#4a9eff" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.3"/>
+            <line x1="24" y1="56" x2="76" y2="56" stroke="#4a9eff" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-category" style="color: #4a9eff;">أنظمة المياه</div>
+        <div class="product-name">فلاتر ومعالجة مياه</div>
+        <div class="product-desc">منظومة شاملة: فلاتر تنقية، صفايات تصريف، وخزانات مياه HEX TANK عالية الجودة.</div>
+        <div class="product-footer">
+          <a href="#" class="product-link" style="color:#4a9eff;">
+            تفاصيل المنتج
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <div class="product-arrow" style="border-color:rgba(74,158,255,0.3)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a9eff" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-card-img">
+        <div class="product-img-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="15" width="70" height="70" rx="4" stroke="#c9a84c" stroke-width="1.5" opacity="0.3" fill="none"/>
+            <rect x="25" y="25" width="22" height="22" rx="3" fill="rgba(201,168,76,0.15)" stroke="#c9a84c" stroke-width="1.2"/>
+            <rect x="53" y="25" width="22" height="22" rx="3" fill="rgba(201,168,76,0.06)" stroke="#c9a84c" stroke-width="1.2"/>
+            <rect x="25" y="53" width="22" height="22" rx="3" fill="rgba(201,168,76,0.06)" stroke="#c9a84c" stroke-width="1.2"/>
+            <rect x="53" y="53" width="22" height="22" rx="3" fill="rgba(201,168,76,0.15)" stroke="#c9a84c" stroke-width="1.2"/>
+            <line x1="50" y1="15" x2="50" y2="85" stroke="#c9a84c" stroke-width="0.6" opacity="0.4"/>
+            <line x1="15" y1="50" x2="85" y2="50" stroke="#c9a84c" stroke-width="0.6" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-category">مواد التشطيبات</div>
+        <div class="product-name">HEXFLEX & HEX BOND 2</div>
+        <div class="product-desc">مواد تشطيبات متخصصة للمشاريع الإنشائية الكبيرة بأداء استثنائي ومقاومة فائقة.</div>
+        <div class="product-footer">
+          <a href="#" class="product-link">
+            تفاصيل المنتج
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <div class="product-arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-main-box">
+        <svg class="about-hex-bg" viewBox="0 0 200 200" fill="none">
+          <path d="M100 10L180 55V145L100 190L20 145V55L100 10Z" stroke="#c9a84c" stroke-width="1"/>
+          <path d="M100 30L165 68V141L100 175L35 141V68L100 30Z" stroke="#c9a84c" stroke-width="0.5"/>
+          <path d="M100 50L150 78V133L100 160L50 133V78L100 50Z" stroke="#c9a84c" stroke-width="0.3"/>
+        </svg>
+        <div class="about-center-text">
+          <span class="about-big-num">50+</span>
+          <div class="about-big-label">عاماً من التميز</div>
+        </div>
+      </div>
+      <div class="about-float-card card1">
+        <div class="float-card-num">300+</div>
+        <div class="float-card-label">مشروع منجز</div>
+      </div>
+      <div class="about-float-card card2">
+        <div class="float-card-num">KSA #1</div>
+        <div class="float-card-label">في التهوية الداخلية</div>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <div class="section-tag reveal">من نحن</div>
+      <h2 class="section-title reveal">علامة سعودية رائدة في<br><span class="gold">المواد الإنشائية</span></h2>
+      <p class="section-sub reveal">نؤمن بأن جودة الاختيار تعتمد على عمق التجربة. نهتم بالتفاصيل الدقيقة لنقدم أفضل حلول التهوية والمياه والتشطيبات في المملكة العربية السعودية.</p>
+
+      <div class="about-features">
+        <div class="about-feature reveal reveal-delay-1">
+          <div class="feature-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">خبرة تتجاوز نصف قرن</div>
+            <div class="feature-text">أكثر من خمسين عاماً في تصنيع وتوريد حلول التهوية للسوق السعودية والخليجية.</div>
+          </div>
+        </div>
+        <div class="about-feature reveal reveal-delay-2">
+          <div class="feature-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">جودة معايير دولية</div>
+            <div class="feature-text">منتجاتنا تلتزم بأعلى معايير الجودة الدولية مع فهم عميق لمتطلبات البيئة المحلية.</div>
+          </div>
+        </div>
+        <div class="about-feature reveal reveal-delay-3">
+          <div class="feature-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="feature-title">شبكة موزعين متكاملة</div>
+            <div class="feature-text">نتعاون مع شبكة واسعة من الموزعين المعتمدين في جميع أنحاء المملكة.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">تواصل معنا</div>
+    <h2 class="section-title">نحن هنا <span class="gold">للمساعدة</span></h2>
+    <p class="section-sub">هل لديك استفسار عن منتجاتنا أو تريد الانضمام لشبكة موزعينا؟ تواصل معنا.</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <div class="contact-detail reveal">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-detail-label">العنوان</div>
+          <div class="contact-detail-val">المملكة العربية السعودية</div>
+        </div>
+      </div>
+      <div class="contact-detail reveal reveal-delay-1">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-detail-label">الهاتف</div>
+          <div class="contact-detail-val">+966 XX XXX XXXX</div>
+        </div>
+      </div>
+      <div class="contact-detail reveal reveal-delay-2">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-detail-label">البريد الإلكتروني</div>
+          <div class="contact-detail-val">info@hex.sa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrapper reveal">
+      <h3 style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;">أرسل رسالة</h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:28px;">سيتواصل معك فريقنا خلال 24 ساعة</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" placeholder="محمد الأحمد">
+          <div class="form-underline"></div>
+        </div>
+        <div class="form-group">
+          <label>رقم الجوال</label>
+          <input type="tel" placeholder="05xxxxxxxx">
+          <div class="form-underline"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@domain.com">
+        <div class="form-underline"></div>
+      </div>
+
+      <div class="form-group">
+        <label>نوع الاستفسار</label>
+        <select>
+          <option value="">اختر نوع الاستفسار</option>
+          <option>استفسار عن منتج</option>
+          <option>طلب عرض سعر</option>
+          <option>الانضمام كموزع</option>
+          <option>دعم فني</option>
+          <option>أخرى</option>
+        </select>
+        <div class="form-underline"></div>
+      </div>
+
+      <div class="form-group">
+        <label>رسالتك</label>
+        <textarea placeholder="اكتب رسالتك هنا..."></textarea>
+        <div class="form-underline"></div>
+      </div>
+
+      <button class="btn-primary" style="width:100%;text-align:center;border-radius:6px;font-size:15px;">إرسال الرسالة</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="handleModalClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+
+    <h2 class="modal-title">أهلاً بك</h2>
+    <p class="modal-sub">سجّل دخولك للوصول إلى حاسبة CFM والمنطقة الاحترافية</p>
+
+    <div class="modal-tabs">
+      <div class="modal-tab active" onclick="switchTab('login', this)">تسجيل الدخول</div>
+      <div class="modal-tab" onclick="switchTab('register', this)">إنشاء حساب</div>
+    </div>
+
+    <!-- Login form -->
+    <div id="loginForm">
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@domain.com">
+        <div class="form-underline"></div>
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" placeholder="••••••••">
+        <div class="form-underline"></div>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:8px;border-radius:6px;">دخول</button>
+    </div>
+
+    <!-- Register form -->
+    <div id="registerForm" style="display:none;">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الاسم</label>
+          <input type="text" placeholder="الاسم الأول">
+          <div class="form-underline"></div>
+        </div>
+        <div class="form-group">
+          <label>اسم العائلة</label>
+          <input type="text" placeholder="اسم العائلة">
+          <div class="form-underline"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@domain.com">
+        <div class="form-underline"></div>
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" placeholder="••••••••">
+        <div class="form-underline"></div>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:8px;border-radius:6px;">إنشاء حساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">HE<span>X</span></span>
+        <p class="footer-desc">علامة سعودية رائدة في المواد الإنشائية والتشطيبات. نقدم حلول التهوية والمياه والتشطيبات منذ أكثر من خمسين عاماً.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">𝕏</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">ig</a>
+          <a href="#" class="social-btn">yt</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">المنتجات</div>
+        <ul class="footer-links">
+          <li><a href="#">أنظمة التهوية HEXFAN</a></li>
+          <li><a href="#">فلاتر تنقية المياه</a></li>
+          <li><a href="#">صفايات تصريف HEX</a></li>
+          <li><a href="#">مواد التشطيبات HEXFLEX</a></li>
+          <li><a href="#">HEX BOND 2</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">الشركة</div>
+        <ul class="footer-links">
+          <li><a href="#">عن HEX</a></li>
+          <li><a href="#">مشاريعنا</a></li>
+          <li><a href="#">كن موزعاً</a></li>
+          <li><a href="#">الأخبار</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">الأدوات</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="openLogin();return false;">حاسبة CFM</a></li>
+          <li><a href="#contact">اتصل بنا</a></li>
+          <li><a href="#" onclick="openLogin();return false;">تسجيل الدخول</a></li>
+          <li><a href="#">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 HEX — جميع الحقوق محفوظة</div>
+      <div class="footer-copy">صُنع بإتقان في المملكة العربية السعودية 🇸🇦</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ==================== NAVBAR SCROLL ====================
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // ==================== MOBILE NAV ====================
+  function toggleMobile() {
+    document.body.classList.toggle('nav-mobile-open');
+  }
+
+  // ==================== PRODUCT CAROUSEL ====================
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.carousel-dot');
+  let autoplay;
+
+  function goSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    slides[currentSlide].classList.add('exit');
+    dots[currentSlide].classList.remove('active');
+
+    setTimeout(() => {
+      slides[currentSlide].classList.remove('exit');
+      currentSlide = n;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }, 350);
+  }
+
+  function nextSlide() {
+    const next = (currentSlide + 1) % slides.length;
+    goSlide(next);
+  }
+
+  function startAutoplay() {
+    autoplay = setInterval(nextSlide, 4000);
+  }
+
+  function stopAutoplay() {
+    clearInterval(autoplay);
+  }
+
+  const carousel = document.querySelector('.carousel-wrapper');
+  carousel.addEventListener('mouseenter', stopAutoplay);
+  carousel.addEventListener('mouseleave', startAutoplay);
+  startAutoplay();
+
+  // ==================== SCROLL REVEAL ====================
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('revealed');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // ==================== LOGIN MODAL ====================
+  function openLogin() {
+    document.getElementById('loginModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLogin() {
+    const overlay = document.getElementById('loginModal');
+    const box = overlay.querySelector('.modal-box');
+    box.style.transform = 'translateY(30px) scale(0.95)';
+    box.style.opacity = '0';
+    setTimeout(() => {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      box.style.transform = '';
+      box.style.opacity = '';
+    }, 400);
+  }
+
+  function handleModalClick(e) {
+    if (e.target === document.getElementById('loginModal')) closeLogin();
+  }
+
+  function switchTab(tab, el) {
+    document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLogin();
+  });
+
+  // ==================== PARTICLES ====================
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.size = Math.random() * 1.5 + 0.5;
+      this.speed = Math.random() * 0.3 + 0.1;
+      this.opacity = Math.random() * 0.4 + 0.05;
+      this.dx = (Math.random() - 0.5) * 0.3;
+      this.dy = -this.speed;
+      this.color = Math.random() > 0.7 ? '#c9a84c' : '#f5f0eb';
+    }
+    update() {
+      this.x += this.dx;
+      this.y += this.dy;
+      if (this.y < -10) this.reset(), this.y = H + 5;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.globalAlpha = this.opacity;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateParticles);
+  }
+
+  animateParticles();
+
+  // ==================== COUNTER ANIMATION ====================
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 2000;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const val = Math.floor(progress * target);
+      el.textContent = val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Trigger stat counters when in view
+  const statObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-num, .about-big-num');
+        nums.forEach(n => {
+          const txt = n.textContent;
+          if (txt.includes('+')) {
+            const num = parseInt(txt);
+            animateCounter(n, num, '+');
+          }
+        });
+        statObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.hero-stats, .about-visual').forEach(el => statObs.observe(el));
+</script>
+</body>
+</html>
